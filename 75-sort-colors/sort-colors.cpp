@@ -2,15 +2,16 @@ class Solution {
 public:
     void sortColors(vector<int>& nums) {
         int n = nums.size();
-        int i = 0; // 0s kop handle karega
-        int j = 0; // 1 ko handle karega
-        int k = n - 1; // 2 ko hnadle karega
+        int i = 0;
+        int j = 0;
+        int k = n - 1;
         while (j <= k) {
-            if (nums[j] == 1) {
-                j++;
-            } else if (nums[j] == 2) {
+            if (nums[j] == 2) {
                 swap(nums[j], nums[k]);
                 k--;
+            }
+            else if (nums[j] == 1) {
+                j++;
             } else {
                 swap(nums[i], nums[j]);
                 i++;
